@@ -1,0 +1,10 @@
+# The built site in docs/ is kept: it is what GitHub Pages serves.
+node_modules/
+.vite/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
