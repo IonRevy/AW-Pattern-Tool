@@ -224,6 +224,8 @@ pattern({
 | `stops[8]`, `count` | The colors themselves and how many there are, if you want them one by one. |
 | `behind(p)` | The layer before this one, at `p`. Past the window's edge it mirrors back. |
 
+A shader pattern needs WebGL 2 in the browser. Some browsers keep it switched off (LibreWolf does), and a site cannot ask for it: the tool says so at the top of its panel, with where the setting is. In LibreWolf it is Settings, LibreWolf, Fingerprinting, Enable WebGL; in Firefox, `webgl.disabled` in about:config. Anchor Watch itself always has it.
+
 A mistake in a shader is found the first time it is drawn and is shown with the layer and the line it is on. A shader pattern has no canvas and no toolkit: it is either drawn or shaded. A moving shader is light work for a graphics card, but it is work: beside a game it takes from the game.
 
 ## Gradients

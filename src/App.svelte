@@ -70,6 +70,17 @@
   let mixName = $state('My gradient');
   let mix = $state(['#23284F', '#403D6E', '#826897', '#DBA29E', '#F4C99E']);
 
+  // A shader pattern needs WebGL 2. Some browsers keep it switched off (LibreWolf does, and
+  // Firefox with its fingerprinting guard set so), and a page has no way to ask for it as it
+  // can for a camera: only the browser's own settings switch it on. So the tool says so.
+  const shaders = (() => {
+    try {
+      return !!document.createElement('canvas').getContext('webgl2');
+    } catch {
+      return false;
+    }
+  })();
+
   let themeName = $state(BUILTIN[0].name);
   let stage: HTMLIFrameElement;
   let bridge = $state.raw<Bridge | null>(null);
@@ -248,6 +259,14 @@
   <aside>
     <h1>Pattern tool</h1>
     <p class="muted">Write a pattern or a gradient for Anchor Watch and see it behind the app as you type. Save the file, then add it in the app: Settings, System, Theme.</p>
+
+    {#if !shaders}
+      <div class="notice">
+        <b>WebGL is switched off in this browser.</b>
+        <p>Patterns written as shaders, such as Iridescent glass, cannot be drawn until it is on. Drawn patterns and gradients work as they are.</p>
+        <p>A site cannot ask for WebGL; it is a setting of the browser. In LibreWolf: Settings, LibreWolf, Fingerprinting, Enable WebGL. In Firefox: open about:config and set webgl.disabled to false. Then reload this page.</p>
+      </div>
+    {/if}
 
     {#if look && bridge}
       <h3>Preview theme</h3>
@@ -476,6 +495,22 @@
   }
   .err {
     color: var(--c-love);
+  }
+  .notice {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    padding: var(--pad-1) var(--pad-2);
+    border: var(--border-w) solid var(--c-gold);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+  .notice b {
+    font-weight: var(--fw-bold);
+  }
+  .notice p {
+    color: var(--c-subtle);
   }
 
   .list {
